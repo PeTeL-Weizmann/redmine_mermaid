@@ -1,0 +1,4 @@
+en:
+  redmine_mermaid:
+    name: "Redmine Mermaid"
+    description: "Renders Mermaid diagrams in Markdown code blocks"
