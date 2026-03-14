@@ -3,14 +3,17 @@
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
 mermaid.initialize({ startOnLoad: false, theme: 'default' });
 
-const codeBlocks = document.querySelectorAll('pre > code[data-language="mermaid"]');
-if (codeBlocks.length > 0) {
+document.addEventListener('DOMContentLoaded', function() {
+  const codeBlocks = document.querySelectorAll('pre > code[data-language="mermaid"]');
+  if (codeBlocks.length === 0) return;
+
+  const nodes = [];
   codeBlocks.forEach(function(code) {
     const pre = code.parentElement;
-    const text = code.textContent;
     pre.className = 'mermaid';
-    pre.textContent = text;
+    pre.textContent = code.textContent;
+    nodes.push(pre);
   });
-  mermaid.run();
-}
+  mermaid.run({ nodes: nodes });
+});
 </script>
